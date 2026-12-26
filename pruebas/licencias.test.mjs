@@ -88,10 +88,10 @@ test('D1 local · privacidad, autorización y ciclo completo de licencias',async
  await call({action:'note',code:'AAAAAAAAAAAA',note:'x'},true,404);
  await call({action:'note',code:b.code,note:'x'.repeat(201)},true,400);
  await call({action:'note',code:b.code,note:''},true);assert.equal((await get(b.code)).note,'');
- const empty={cents:0,currency:'ARS',whatsapp:'',link:''},sale={cents:1500000,currency:'ARS',whatsapp:'5491123456789',link:'https://mpago.la/abc'};
+ const empty={cents:0,before:0,currency:'ARS',whatsapp:'',link:''},sale={cents:499,before:799,currency:'ARS',whatsapp:'5491123456789',link:'https://mpago.la/abc'};
  assert.deepEqual(await call({action:'offer'}),empty);
  await call({action:'configure',...sale},false,401);
- for(const bad of [{link:'javascript:alert(1)'},{link:'http://mpago.la/a'},{whatsapp:'12'},{cents:-1},{currency:'XXX'}])await call({action:'configure',...sale,...bad},true,400);
+ for(const bad of [{link:'javascript:alert(1)'},{link:'http://mpago.la/a'},{whatsapp:'12'},{cents:-1},{currency:'XXX'},{before:499},{before:-1},{cents:0}])await call({action:'configure',...sale,...bad},true,400);
  await call({action:'configure',...sale},true);assert.deepEqual(await call({action:'offer'}),sale);
  await call({action:'configure',...empty},true);assert.deepEqual(await call({action:'offer'}),empty);
  const ask=(ip,status)=>call({token:randomBytes(32).toString('hex'),action:'request'},false,status,origin,ip);

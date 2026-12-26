@@ -1,5 +1,6 @@
 import {formatCode} from '/js/license.js';
-import {parseAmount,money,phoneNumber,whatsappLink} from '/js/logic.js';
+import {parseAmount,money,pesos,phoneNumber,whatsappLink} from '/js/logic.js';
+import {rates,refreshRates} from '/js/rates.js';
 const $=q=>document.querySelector(q);
 const login=$('#login'),panel=$('#panel'),exit=$('#exit'),search=$('#search input'),dialog=$('#confirm');
 const labels={pending:'Pendiente',gift:'Regalo',active:'Premium',revoked:'Revocada'};
@@ -57,7 +58,7 @@ function paint(){
 }
 async function refresh(){
  const session=++generation;const code=clean(search.value);
- const [data,current]=await Promise.all([call('list'),call('offer')]);
+ const [data,current]=await Promise.all([call('list'),call('offer'),refreshRates()]);
  if(session!==generation)return;
  rows=data.rows;$('#limit').hidden=!data.more;
  if(data.more&&code.length===12&&!rows.some(r=>r.code===code)){
@@ -91,8 +92,10 @@ $('#metrics').ontoggle=()=>{if($('#metrics').open&&secret)loadStats().catch(e=>r
 function fillOffer(o){
  const f=$('#offer').elements;
  f.price.value=o.cents?money(o.cents,o.currency).split(' ')[1]:'';f.currency.value=o.currency;
+ f.before.value=o.before?money(o.before,o.currency).split(' ')[1]:'';
  f.whatsapp.value=o.whatsapp?'+'+o.whatsapp:'';f.link.value=o.link;
- $('#salesNow').textContent=o.cents?money(o.cents,o.currency):'Sin precio';
+ const ars=pesos(o.cents,o.currency,rates());
+ $('#salesNow').textContent=!o.cents?'Sin precio':money(o.cents,o.currency)+(ars&&o.currency!=='ARS'?' ≈ '+money(ars,'ARS'):'');
  $('#tryChat').hidden=!o.whatsapp;if(o.whatsapp)$('#tryChat').href=whatsappLink(o.whatsapp,'Prueba de Ciclos');
  $('#tryPay').hidden=!o.link;if(o.link)$('#tryPay').href=o.link;
 }
@@ -100,13 +103,13 @@ $('#offer').noValidate=true;
 $('#offer').onsubmit=async e=>{
  e.preventDefault();
  const f=$('#offer').elements,issue=$('#offerIssue'),price=f.price.value.trim(),phone=f.whatsapp.value.trim();
- const cents=price?parseAmount(price):0,whatsapp=phone?phoneNumber(phone):'';
+ const old=f.before.value.trim(),cents=price?parseAmount(price):0,before=old?parseAmount(old):0,whatsapp=phone?phoneNumber(phone):'';
  let link=f.link.value.trim();
  if(link&&!/^[a-z]+:/i.test(link))link='https://'+link;
- issue.textContent=price&&!cents?'Revisá el precio. Ejemplo: 15.000':phone&&!whatsapp?'Revisá el WhatsApp. Ejemplo: 11 2345 6789':link&&!(URL.canParse(link)&&link.startsWith('https://'))?'El link tiene que empezar con https://':'';
+ issue.textContent=price&&!cents?'Revisá el precio. Ejemplo: 15.000':old&&(!before||before<=cents||!cents)?'El precio anterior tiene que ser mayor que el actual.':phone&&!whatsapp?'Revisá el WhatsApp. Ejemplo: 11 2345 6789':link&&!(URL.canParse(link)&&link.startsWith('https://'))?'El link tiene que empezar con https://':'';
  if(issue.textContent)return;
  $('#saveOffer').disabled=true;
- try{sale=await call('configure',{cents,currency:f.currency.value,whatsapp,link});fillOffer(sale);report('Precio y contacto guardados.')}
+ try{sale=await call('configure',{cents,before,currency:f.currency.value,whatsapp,link});fillOffer(sale);report('Precio y contacto guardados.')}
  catch(e){if(secret)issue.textContent=e.message;else report(e.message,true)}
  finally{$('#saveOffer').disabled=false}
 };
@@ -144,7 +147,8 @@ $('#rows').onclick=e=>{
  $('#dest').hidden=action!=='transfer';$('#dest input').value='';
  const box=$('#intent').elements,state=rows.find(r=>r.code===code).state;
  $('#saleBox').hidden=action!=='activate';$('#refundBox').hidden=!(action==='revoke'&&state==='active');box.refund.checked=false;
- box.paid.value=sale?.cents?money(sale.cents,sale.currency).split(' ')[1]:'';box.paidCurrency.value=sale?.currency||'ARS';
+ const ars=pesos(sale?.cents||0,sale?.currency||'ARS',rates()),due=ars?money(ars,'ARS'):sale?.cents?money(sale.cents,sale.currency):'';
+ box.paid.value=due.split(' ')[1]||'';box.paidCurrency.value=ars?'ARS':sale?.currency||'ARS';
  $('#issue').textContent='';$('#ok').textContent=names[action];$('#ok').className=action==='revoke'?'danger':'black';
  dialog.showModal();
 };

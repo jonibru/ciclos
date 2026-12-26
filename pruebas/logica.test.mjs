@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,cpSync,readFileSync,appendFileSync,rmSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {range,totals,convert,parseAmount,findBrand,freeName,changeTerms,togglePause,readRecord,money,shift,phoneNumber,whatsappLink,isMercadoPago} from '../public/js/logic.js';
+import {range,totals,convert,parseAmount,findBrand,freeName,changeTerms,togglePause,readRecord,money,shift,pesos,phoneNumber,whatsappLink,isMercadoPago} from '../public/js/logic.js';
 import {readRates} from '../public/js/rates.js';
 import {brands} from '../public/js/brands.js';
 import {makeICS} from '../public/js/calendar.js';
@@ -101,4 +101,11 @@ test('El calendario incluye el aviso elegido',()=>{
 test('La app sin conexión guarda todos sus módulos',()=>{
  const worker=readFileSync('public/sw.js','utf8');
  for(const f of readdirSync('public/js'))assert.ok(worker.includes('"./js/'+f+'"'),f);
+});
+test('El precio en dólares se redondea hacia abajo a la centena de pesos',()=>{
+ const rate={USD:1786,EUR:null};
+ assert.equal(pesos(499,'USD',rate),890000);assert.equal(pesos(799,'USD',rate),1420000);
+ assert.equal(pesos(100,'USD',{USD:7654}),760000);assert.equal(pesos(100,'USD',{USD:7600}),760000);assert.equal(pesos(100,'USD',{USD:7599}),750000);
+ assert.equal(pesos(765400,'ARS',rate),765400);
+ assert.equal(pesos(499,'USD',null),0);assert.equal(pesos(499,'EUR',rate),0);
 });
