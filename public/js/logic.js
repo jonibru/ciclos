@@ -79,6 +79,12 @@ export function convert(list,rate){
  }
  return {ARS:Math.round(ars),USD:Math.round(usd)}
 }
+// Precio en pesos a la cotización de la app, redondeado hacia abajo a la centena: $ 7.654 queda en $ 7.600.
+// Los precios cargados en pesos no se tocan. Devuelve 0 si falta la cotización.
+export function pesos(cents,currency,rate){
+ if(currency==='ARS')return cents;
+ return rate?.[currency]?Math.floor(Math.round(cents*rate[currency])/10000)*10000:0
+}
 // Acepta 15000 · 15.000 · 15.000,50 · 15000,50 · 15.50 · 1,234.56. Devuelve centavos, o 0 si no es válido.
 export function parseAmount(text){
  let s=String(text).replace(/[\s$]/g,'');

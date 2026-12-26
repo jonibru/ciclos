@@ -89,19 +89,21 @@ async function deviceRequest(db,action,token,now,ip,secret){
  return reply(row||{state:'free',code});
 }
 // Datos de venta: son públicos, se muestran en la app a cualquiera que abra Mi plan.
-const emptyOffer={cents:0,currency:'ARS',whatsapp:'',link:''};
+// before es el precio anterior, que se muestra tachado. 0 si no hay oferta.
+const emptyOffer={cents:0,before:0,currency:'ARS',whatsapp:'',link:''};
 async function readOffer(db){
  const row=await db.prepare("SELECT value FROM settings WHERE name='offer'").first();
  return row?{...emptyOffer,...JSON.parse(row.value)}:emptyOffer;
 }
-function validOffer({cents,currency,whatsapp,link}){
+function validOffer({cents,before=0,currency,whatsapp,link}){
+ if(!Number.isSafeInteger(before)||before<0||before>99999999999||before&&(!cents||before<=cents))return null;
  if(!Number.isSafeInteger(cents)||cents<0||cents>99999999999||!['ARS','USD','EUR'].includes(currency))return null;
  if(typeof whatsapp!=='string'||!/^(?:[1-9]\d{9,14})?$/.test(whatsapp))return null;
  if(typeof link!=='string'||link.length>300)return null;
  if(link){
   try{const url=new URL(link);if(url.protocol!=='https:'||url.username||url.password)return null;link=url.href}catch{return null}
  }
- return {cents,currency,whatsapp,link};
+ return {cents,before,currency,whatsapp,link};
 }
 async function admin(db,b,now){
  const {action,code,rev,target}=b;
