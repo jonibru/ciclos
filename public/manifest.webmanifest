@@ -1,0 +1,47 @@
+{
+  "name": "Ciclos · Mis suscripciones",
+  "short_name": "Ciclos",
+  "description": "Calendario de renovaciones y suscripciones.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "lang": "es-AR",
+  "dir": "ltr",
+  "display": "standalone",
+  "background_color": "#f7f7f6",
+  "theme_color": "#f7f7f6",
+  "categories": [
+    "finance",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Agregar suscripción",
+      "url": "./?accion=nueva"
+    },
+    {
+      "name": "Mis suscripciones",
+      "url": "./?accion=lista"
+    }
+  ]
+}

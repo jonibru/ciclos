@@ -1,0 +1,20 @@
+{
+  "name": "ciclos-panel",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node --test pruebas/licencias.test.mjs pruebas/logica.test.mjs",
+    "dev": "node herramientas/local.mjs",
+    "publicar": "node herramientas/publicar.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

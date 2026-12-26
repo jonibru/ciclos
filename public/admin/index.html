@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f7f7f6">
+<title>Ciclos · Licencias</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/icon-192.png" alt="" width="34" height="34">Ciclos</a><span class="caps">Administración</span><button id="exit" hidden>Salir</button></header>
+<main>
+<form id="login">
+ <span class="caps">Acceso privado</span><h1>Licencias</h1>
+ <p>Usá tu clave de administración para gestionar los accesos a Premium.</p>
+ <label for="key">Clave de administración</label>
+ <input id="key" type="password" required autocomplete="current-password" placeholder="Ingresá la clave">
+ <button class="black">Entrar al panel</button>
+</form>
+<section id="panel" hidden>
+ <div class="between"><h1>Licencias</h1><button class="soft" id="refresh">Actualizar</button></div>
+ <p class="intro">Buscá el código que te pasaron y elegí qué acceso querés dar.</p>
+ <div id="stats"></div>
+ <details id="metrics">
+  <summary>Estadísticas</summary>
+  <div class="tableBox"><table><thead><tr><th scope="col">Métrica</th><th scope="col">Total</th><th scope="col">30 días</th></tr></thead><tbody id="metricRows"></tbody></table></div>
+  <p class="fine">Cuenta navegadores, no personas: quien usa dos dispositivos suma dos, y en iPhone la app instalada cuenta aparte de Safari. No incluye a quienes desactivaron la medición. En visitantes, «30 días» son los que abrieron la app en ese período.</p>
+ </details>
+ <details id="sales">
+  <summary>Precio y contacto<span id="salesNow"></span></summary>
+  <form id="offer">
+   <p>Se muestran en Mi plan a cualquiera que abra la app. Dejá vacío lo que no quieras mostrar.</p>
+   <div class="fields">
+    <label>Precio (pago único)<input name="price" inputmode="decimal" placeholder="Ej. 15.000" maxlength="16" autocomplete="off"></label>
+    <label>Moneda<select name="currency"><option>ARS</option><option>USD</option><option>EUR</option></select></label>
+   </div>
+   <label>WhatsApp<input name="whatsapp" type="tel" placeholder="Ej. 11 2345 6789" maxlength="25" autocomplete="off"><small>Con código de área, sin 0 ni 15. Si no es de Argentina, empezá con + y el código de país.</small></label>
+   <label>Link de pago<input name="link" type="url" placeholder="https://mpago.la/…" maxlength="300" autocomplete="off"></label>
+   <p id="offerIssue" class="error" role="alert"></p>
+   <div class="options"><button class="black" id="saveOffer">Guardar</button><a class="soft" id="tryChat" target="_blank" rel="noopener noreferrer" hidden>Probar WhatsApp</a><a class="soft" id="tryPay" target="_blank" rel="noopener noreferrer" hidden>Probar pago</a></div>
+  </form>
+ </details>
+ <form id="search"><input type="search" aria-label="Buscar por código o nota" placeholder="Código o nota" autocomplete="off"><button class="black">Buscar</button></form>
+ <p id="limit" hidden>Mostrando las 1.000 más recientes. Buscá el código completo para ver otra licencia.</p>
+ <div id="rows"></div>
+</section>
+<p id="message" role="status"></p>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+ <h2 id="confirmTitle"></h2><p id="detail"></p>
+ <form id="intent">
+ <label id="dest" hidden>Nuevo código pendiente<input name="target" placeholder="XXXX-XXXX-XXXX" maxlength="16" autocomplete="off"></label>
+ <div id="saleBox" hidden><div class="fields"><label>Importe cobrado<input name="paid" inputmode="decimal" placeholder="Ej. 4.000" maxlength="16" autocomplete="off"></label><label>Moneda<select name="paidCurrency"><option>ARS</option><option>USD</option><option>EUR</option></select></label></div><p class="fine">Se usa para la facturación. Si este código ya tenía una venta registrada, no se duplica.</p></div>
+ <label id="refundBox" class="checkPrice" hidden><input type="checkbox" name="refund">Devolví el dinero: descontar la venta</label>
+ <p id="issue" class="error" role="alert"></p>
+ <div class="actions"><button id="ok" class="black">Confirmar</button><button type="button" class="soft" id="cancel">Cancelar</button></div>
+ </form>
+</dialog>
+<script type="module" src="/admin/admin.js"></script>
+</body></html>

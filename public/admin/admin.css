@@ -1,0 +1,73 @@
+[hidden]{display:none!important}
+header,main{max-width:760px}
+main{padding:0 0 24px}
+header{justify-content:flex-start;gap:18px}
+a{color:inherit;text-decoration:none}
+.caps{font-size:.69rem;text-transform:uppercase;font-weight:700;letter-spacing:.09em;color:var(--muted)}
+#exit{margin-left:auto;font-size:.89rem}
+h1{font-size:clamp(2.05rem,6vw,2.9rem);font-weight:630;letter-spacing:-.06em;margin:0;line-height:1.2}
+#login{display:grid;max-width:410px;margin:9vh auto 0;gap:14px;background:white;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,38px)}
+#login .caps{color:#287758}
+#login p,.intro,#limit,.emptyRow{color:var(--muted);margin:0 0 15px;line-height:1.55;font-size:.96rem}
+#login label{font-size:.85rem;font-weight:600}
+input{background:#f7f7f6;border:1px solid #dededc;border-radius:14px;min-height:46px;padding:10px 13px;width:100%;min-width:0}
+#panel{margin-top:38px}
+.intro{margin:10px 0 24px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#stats button{border-radius:17px;padding:16px;background:#fff;flex-direction:column;align-items:flex-start;gap:4px;color:#626366;font-size:.85rem;border:1px solid var(--line)}
+#stats strong{font-size:1.9rem;color:#191a1b;letter-spacing:-.04em;font-weight:600}
+#stats button[aria-pressed=true]{background:#202222;color:#ddd}
+#stats button[aria-pressed=true] strong{color:white}
+#search{margin:22px 0 20px;display:flex;gap:8px}
+#search input{background:#fff}
+.record{padding:19px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.record .id{display:grid;gap:5px;margin-right:auto}
+.id strong,#dest input{font:600 1rem ui-monospace,monospace;letter-spacing:.03em}
+.id small{font-size:.8rem;color:var(--muted)}
+.options{display:flex;gap:6px;flex-wrap:wrap}
+.options button{font-size:.85rem;padding:10px 13px;min-height:42px}
+.soft{background:#eaeae8}
+.state{font-size:.75rem;font-weight:650;border-radius:22px;padding:5px 10px;color:#586161;background:#eaeae8}
+.pending{color:#835315;background:#ffebc6}
+.active{color:#145842;background:#daefe2}
+.gift{color:#5748a3;background:#ebe6ff}
+#dest{margin-top:16px}
+#dest input{margin:7px 0}
+#message{text-align:center;color:#17634b}
+#message.bad{color:var(--red)}
+#message:not(:empty){position:sticky;bottom:14px;border-radius:14px;padding:13px;background:white;box-shadow:0 3px 25px #0001}
+@media(max-width:620px){
+ .options{width:100%;margin-top:4px}
+ .options button{flex:1}
+ #stats{grid-template-columns:1fr 1fr}
+ #stats button{padding:11px 15px;flex-direction:row;align-items:center;gap:10px}
+ #stats strong{font-size:1.45rem}
+ #search input{font-size:.92rem}
+ #panel{margin-top:24px}
+}
+
+#sales{margin-top:18px;border:1px solid var(--line);border-radius:17px;background:#fff;padding:0 16px}
+#sales summary{cursor:pointer;padding:15px 0;font-weight:600;font-size:.95rem}
+#salesNow{float:right;color:var(--muted);font-weight:400}
+#offer{padding-bottom:16px}
+#offer p:first-child{margin:0 0 14px;color:var(--muted);font-size:.88rem;line-height:1.5}
+#offer small{display:block;margin-top:5px;font-weight:400;color:var(--muted);line-height:1.4}
+#offer .fields{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
+#offer .error{margin:0 0 12px}
+.options a{display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;padding:10px 13px;min-height:42px}
+.note{width:100%;font-size:.88rem;color:var(--muted)}
+.note summary{cursor:pointer;overflow-wrap:anywhere;padding:4px 0}
+.note form{display:flex;gap:8px;margin-top:6px}
+.note input{margin:0;font-size:1rem}
+.note button{padding:10px 14px;font-size:.85rem}
+
+#metrics{margin-top:18px;border:1px solid var(--line);border-radius:17px;background:#fff;padding:0 16px}
+#metrics summary{cursor:pointer;padding:15px 0;font-weight:600;font-size:.95rem}
+#metrics+#sales{margin-top:10px}
+#metrics table{width:100%;border-collapse:collapse;font-size:.92rem}
+#metrics th,#metrics td{padding:10px 0 10px 10px;text-align:right;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+#metrics th:first-child{text-align:left;padding-left:0;font-weight:400}
+#metrics thead th{border:0;padding-top:0;color:var(--muted);font-size:.8rem;font-weight:600}
+#metrics td:nth-child(2){font-weight:600}
+.fine{color:var(--muted);font-size:.8rem;line-height:1.5;margin:10px 0 14px}
+#confirm .fields{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
