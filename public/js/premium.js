@@ -1,6 +1,7 @@
 // Mi plan: cupo gratuito, solicitud y contacto.
-import {money, whatsappLink, isMercadoPago} from './logic.js';
+import {money, whatsappLink, isMercadoPago, pesos} from './logic.js';
 import {limit, formatCode, license, allowed, check, offer, loadOffer} from './license.js';
+import {rates} from './rates.js';
 import {esc, button} from './html.js';
 import {$, modal, show} from './dom.js';
 import {data} from './store.js';
@@ -18,18 +19,35 @@ export function checkCount(size,back=false){
  if(allowed(size))return true;
  premium(back);return false
 }
-export const requestText=()=>'Hola, quiero activar Ciclos Premium. Mi código es '+formatCode(license().code);
+// Precio para mostrar: en pesos si hay cotización; si no, en la moneda en que se cargó.
+function priceNow(){
+ const {cents,before,currency}=offer(),rate=rates(),ars=pesos(cents,currency,rate);
+ if(!cents)return null;
+ const converted=ars>0&&currency!=='ARS';
+ return {now:converted?money(ars,'ARS'):money(cents,currency),
+  before:before?converted?money(pesos(before,currency,rate),'ARS'):money(before,currency):'',
+  source:converted?money(cents,currency):''}
+}
+function priceTag(){
+ const p=priceNow();
+ if(!p)return '';
+ return `<p class="price">${p.before?`<span class="sale">Oferta</span> <s><span class="sr">Antes </span>${p.before}</s> `:''}<strong>${p.now}</strong> pago único</p>${p.source?`<p class="hint">${p.source} al dólar estimado de hoy.</p>`:''}`
+}
+export function requestText(){
+ const p=priceNow();
+ return 'Hola, quiero activar Ciclos Premium. Mi código es '+formatCode(license().code)+(p?'. Precio: '+p.now:'')
+}
 export function premium(back=false,message='',refresh=true){
  returnCatalog=back;
  const p=license(),code=formatCode(p.code);
- const waiting=p.state==='pending',{cents,currency,whatsapp,link}=offer(),selling=!p.premium&&!p.expired;
+ const waiting=p.state==='pending',{whatsapp,link}=offer(),selling=!p.premium&&!p.expired;
  const line=p.premium?'Podés agregar todas las suscripciones que quieras y recibir avisos antes de cada cobro con tu calendario.':
  p.expired?'Conectate para renovar la verificación. La licencia no vence.':
  waiting?whatsapp?(link?'Pagá y avisanos por WhatsApp. ':'Escribinos por WhatsApp para coordinar el pago. ')+'Cuando lo confirmemos, activamos tu instalación.':'Pasale este código a quien te compartió Ciclos para que habilite tu instalación.':
  p.state==='revoked'?'El acceso Premium está desactivado. Tus datos siguen en este dispositivo.':
  'El plan gratis incluye hasta 5 suscripciones, incluso las pausadas. Con Premium podés agregar más y recibir avisos antes de cada cobro con tu calendario.';
  show('Ciclos Premium',`<div id="licenseView">
- <p class="planLine">${esc(planMessage(p))}</p>${selling&&cents?`<p class="price"><strong>${money(cents,currency)}</strong> pago único</p>`:''}<p>${line}</p>
+ <p class="planLine">${esc(planMessage(p))}</p>${selling?priceTag():''}<p>${line}</p>
  ${!p.premium&&!waiting&&!p.expired?'<p class="hint">La activación es manual, por única vez y para esta instalación. Solo se envía un identificador aleatorio. No se envían tus suscripciones. Pedirlo no te cobra nada.</p>':''}
  ${code?`<div class="codebox"><small>Tu código de instalación</small><strong>${code}</strong>${button('copyCode','Copiar código')}</div>`:''}
  <div class="actions">

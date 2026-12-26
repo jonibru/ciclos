@@ -31,7 +31,7 @@ Para publicar usá npm run publicar. Para cambiar la clave, reemplazá ADMIN_KEY
 
 ## Precio y contacto
 
-Entrá a /admin/ desde tu celular y abrí Precio y contacto. Ahí cargás el precio de pago único, tu WhatsApp y un link de pago, por ejemplo de Mercado Pago. Los cambios se ven en la app sin volver a publicar. Son datos públicos: los ve cualquiera que abra Mi plan. La app no comprueba el pago. Confirmalo en tu cuenta y después activá el código.
+Entrá a /admin/ desde tu celular y abrí Precio y contacto. Ahí cargás el precio de pago único, un precio anterior que aparece tachado (opcional), tu WhatsApp y un link de pago, por ejemplo de Mercado Pago. Los cambios se ven en la app sin volver a publicar. Un precio en dólares se muestra en pesos a la cotización de la app, redondeado hacia abajo a la centena; sin cotización, se muestra en dólares. Son datos públicos: los ve cualquiera que abra Mi plan. La app no comprueba el pago. Confirmalo en tu cuenta y después activá el código.
 
 Cada licencia admite una nota, por ejemplo nombre y fecha de pago. Las notas quedan en D1, solo se ven con la clave de administración y también sirven para buscar. Al trasladar una licencia, la nota se copia al código nuevo.
 
@@ -71,6 +71,10 @@ Se admiten hasta 500 instalaciones nuevas solicitantes por ventana de 24 horas. 
 - https://developers.cloudflare.com/pages/functions/pricing/
 - https://developers.cloudflare.com/d1/platform/pricing/
 - https://developers.cloudflare.com/pages/get-started/direct-upload/
+
+## Trabajo con Git
+
+El repositorio es https://github.com/jonibru/ciclos. main es lo publicado, development junta lo próximo a publicar y cada cambio se hace en una rama propia (feature/… o fix/…) que se une a development. Para publicar: unir development a main, pararse en main y abrir Publicar-Windows.cmd. privado y .dev.vars no se suben: guardá una copia aparte.
 
 ## Carpetas
 

@@ -34,6 +34,7 @@
     <label>Precio (pago único)<input name="price" inputmode="decimal" placeholder="Ej. 15.000" maxlength="16" autocomplete="off"></label>
     <label>Moneda<select name="currency"><option>ARS</option><option>USD</option><option>EUR</option></select></label>
    </div>
+   <label>Precio anterior, tachado (opcional)<input name="before" inputmode="decimal" placeholder="Sin oferta" maxlength="16" autocomplete="off"><small>Si cargás los precios en USD, la app los muestra en pesos a su cotización del día, redondeados hacia abajo a la centena.</small></label>
    <label>WhatsApp<input name="whatsapp" type="tel" placeholder="Ej. 11 2345 6789" maxlength="25" autocomplete="off"><small>Con código de área, sin 0 ni 15. Si no es de Argentina, empezá con + y el código de país.</small></label>
    <label>Link de pago<input name="link" type="url" placeholder="https://mpago.la/…" maxlength="300" autocomplete="off"></label>
    <p id="offerIssue" class="error" role="alert"></p>

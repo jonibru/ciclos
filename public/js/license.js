@@ -62,9 +62,9 @@ const offerKey='ciclos.offer.v1';
 export function offer(){
  try{
   const o=JSON.parse(localStorage.getItem(offerKey));
-  return {cents:Number.isSafeInteger(o.cents)&&o.cents>0?o.cents:0,currency:o.currency||'ARS',
+  return {cents:Number.isSafeInteger(o.cents)&&o.cents>0?o.cents:0,before:Number.isSafeInteger(o.before)&&o.before>o.cents?o.before:0,currency:o.currency||'ARS',
    whatsapp:/^[1-9]\d{9,14}$/.test(o.whatsapp)?o.whatsapp:'',link:/^https:\/\//.test(o.link)?o.link:''}
- }catch{return {cents:0,currency:'ARS',whatsapp:'',link:''}}
+ }catch{return {cents:0,before:0,currency:'ARS',whatsapp:'',link:''}}
 }
 export async function loadOffer(){
  const before=JSON.stringify(offer());
